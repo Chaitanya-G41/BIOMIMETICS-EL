@@ -1,5 +1,15 @@
 # ImmuneLearn: context-aware immune surveillance for network flows
 
+## Implemented first milestone
+
+**Expanded implementation:** The primary application is now a Flask website (`python server.py`) with CSV uploads, saved analyses, configurable thresholds, paginated inspection, review notes, CSV export, and persistent SQLite memory. The website trains uploaded analyses on a supplied normal baseline (first 75% training, final 25% calibration). Demo and upload memories are separate; historical predictions retain their original memory snapshot. See README.md for the four-feature summary schema and demo script. Raw flow aggregation and benchmark evaluation remain future milestones. The Streamlit scope described below is the earlier demo, superseded by this website for ingestion and persistence.
+
+The first build is a local Streamlit demonstration (`app.py`) with a separate scoring engine (`engine.py`). It uses deterministic synthetic 10-second traffic summaries, independent normal training and calibration samples, an Isolation Forest baseline, and a two-danger-signal high-risk rule. Scenarios are browsing, harmless backup, scan, and repeat scan. Confirmed malicious reviews create session-only prototypes; matches apply only to observations after confirmation. Benign reviews are recorded without automatic tolerance updates.
+
+This intentionally reduces the original scope to a feasible demonstration. There is no CSV ingestion, persistent database, true rolling-flow aggregation, automatic adaptation, full DCA, or real-dataset validation yet. The scenario generator and rules were designed together, so its metrics illustrate behaviour and cannot establish unknown-attack detection. Safe context is explanatory; the high-risk gate explicitly requires both port fanout and failures. See README.md for the demonstration script and launch command.
+
+The research design below remains the next milestone. Before reporting scientific improvements, implement the dataset audit, chronological split, genuine host windows, calibrated context rules, and ablation experiments described below. SQLite persistence and bounded benign tolerance should follow those experiments.
+
 ## Project idea
 
 Build an **offline network intrusion triage system** inspired by dendritic cells. A single unusual connection is often harmless. ImmuneLearn will raise an alert when several independent signs of trouble occur together within a short time window, then remember only incidents that a reviewer confirms. The research question is: **Does immune-inspired context fusion reduce false alerts at a fixed detection rate for attack types withheld during development, compared with a conventional anomaly detector?**
